@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -12,6 +12,7 @@ import {
   Clock3,
   CalendarDays,
   MapPin,
+  Phone,
 } from "lucide-react";
 import {
   Dialog,
@@ -36,11 +37,17 @@ import {
 const images = {
   hero: "/images/hero-gym.webp",
   studio: "/images/studio-hero.webp",
+  studioRoom: "/images/studio-room.webp",
   training: "/images/training.webp",
+  stretch: "/images/stretch-poles.webp",
+  ordermade: "/images/ordermade.webp",
+  bench: "/images/bench.webp",
   still: "/images/still-life.webp",
+  care: "/images/care-space.webp",
   trainer: "/images/trainer.webp",
   trainer02: "/images/trainer-02.webp",
 };
+const lineUrl = "https://lin.ee/OOVnH2b";
 const nav = [
   ["コンセプト", "concept"],
   ["選ばれる理由", "features"],
@@ -104,237 +111,54 @@ function SectionLabel({
     </div>
   );
 }
-function BookingDialog({
-  open,
-  onOpenChange,
-  initialPlan,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  initialPlan: string;
-}) {
-  const [step, setStep] = useState<"form" | "review" | "done">("form");
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    date: "",
-    time: "午前（9:00〜12:00）",
-  });
-  const [error, setError] = useState("");
-  const today = new Date();
-  const minDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-  function close(value: boolean) {
-    onOpenChange(value);
-    if (!value) {
-      setStep("form");
-      setError("");
-      setForm({ name: "", email: "", date: "", time: "午前（9:00〜12:00）" });
-    }
-  }
-  function review(event: FormEvent) {
-    event.preventDefault();
-    if (
-      !form.name.trim() ||
-      !form.email.trim() ||
-      !form.date ||
-      form.date < minDate
-    ) {
-      setError("お名前・メールアドレス・本日以降の希望日をご確認ください。");
-      return;
-    }
-    setError("");
-    setStep("review");
-  }
-  return (
-    <Dialog open={open} onOpenChange={close}>
-      <DialogContent className="booking-dialog sm:max-w-[530px]">
-        <DialogHeader>
-          <span className="modal-eyebrow">YOUR FIRST STEP</span>
-          <DialogTitle className="modal-title">
-            {step === "done"
-              ? "体験のイメージは、できましたか？"
-              : step === "review"
-                ? "ご希望内容の確認"
-                : "小さな一歩を、ここから。"}
-          </DialogTitle>
-          <DialogDescription>
-            体験レッスン 約60分・参考料金 3,300円（税込）
-          </DialogDescription>
-        </DialogHeader>
-        <p className="demo-note">
-          <Leaf size={15} />
-          デモフォームです。入力内容は送信・保存されず、予約は成立しません。
-        </p>
-        {step === "form" ? (
-          <form onSubmit={review} className="booking-form">
-            <div className="selected-plan">
-              ご希望のプラン <strong>{initialPlan}</strong>
-            </div>
-            <label>
-              お名前 <span>必須</span>
-              <input
-                required
-                autoComplete="name"
-                placeholder="例：山田 はな"
-                value={form.name}
-                onChange={e => setForm({ ...form, name: e.target.value })}
-                maxLength={80}
-              />
-            </label>
-            <label>
-              メールアドレス <span>必須</span>
-              <input
-                type="email"
-                required
-                autoComplete="email"
-                placeholder="example@email.com"
-                value={form.email}
-                onChange={e => setForm({ ...form, email: e.target.value })}
-                maxLength={254}
-              />
-            </label>
-            <div className="form-row">
-              <label>
-                体験の希望日 <span>必須</span>
-                <input
-                  aria-label="体験の希望日"
-                  type="date"
-                  min={minDate}
-                  required
-                  value={form.date}
-                  onChange={e => setForm({ ...form, date: e.target.value })}
-                />
-              </label>
-              <label>
-                ご希望の時間帯
-                <select
-                  aria-label="ご希望の時間帯"
-                  value={form.time}
-                  onChange={e => setForm({ ...form, time: e.target.value })}
-                >
-                  <option>午前（9:00〜12:00）</option>
-                  <option>午後（12:00〜17:00）</option>
-                  <option>夕方以降（17:00〜21:00）</option>
-                </select>
-              </label>
-            </div>
-            <p className="form-help">
-              日時は選択例です。実際の空き状況とは連動していません。デモのため、サンプル情報でお試しください。
-            </p>
-            {error && (
-              <p role="alert" className="form-error">
-                {error}
-              </p>
-            )}
-            <button type="submit" className="pill-button full">
-              入力内容を確認する
-              <ArrowRight size={17} />
-            </button>
-          </form>
-        ) : step === "review" ? (
-          <div className="booking-review">
-            <dl>
-              {[
-                ["お名前", form.name],
-                ["メールアドレス", form.email],
-                ["希望日", form.date],
-                ["時間帯", form.time],
-                ["プラン", initialPlan],
-              ].map(([label, value]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="form-help">
-              この内容が店舗へ送信されることはありません。
-            </p>
-            <button
-              className="pill-button full"
-              onClick={() => setStep("done")}
-            >
-              デモを完了する
-              <Check size={17} />
-            </button>
-            <button className="back-button" onClick={() => setStep("form")}>
-              入力内容を修正する
-            </button>
-          </div>
-        ) : (
-          <div className="booking-done">
-            <div className="done-icon">
-              <Sprout size={35} strokeWidth={1.2} />
-            </div>
-            <p>
-              ご確認ありがとうございます。
-              <br />
-              こちらは予約フローのプレビューです。
-              <br />
-              <strong>実際の予約受付は、現在準備中です。</strong>
-            </p>
-            <button className="pill-button full" onClick={() => close(false)}>
-              ホームページに戻る
-              <ArrowRight size={17} />
-            </button>
-          </div>
-        )}
-      </DialogContent>
-    </Dialog>
-  );
-}
-
 export default function Home() {
-  const [bookingOpen, setBookingOpen] = useState(false);
-  const [plan, setPlan] = useState("体験してから相談したい");
   const [menuOpen, setMenuOpen] = useState(false);
   const [notice, setNotice] = useState<"news" | "privacy" | null>(null);
-  const book = (selected = "体験してから相談したい") => {
-    setPlan(selected);
-    setBookingOpen(true);
+  const openLine = () => {
+    window.open(lineUrl, "_blank", "noopener,noreferrer");
     setMenuOpen(false);
   };
   const monthlyPlans = [
     {
-      name: "Light",
-      jp: "自分のペースで、少しずつ",
-      times: "月2回",
-      price: "17,600",
+      name: "スタート",
+      jp: "週1回、無理なく習慣に",
+      times: "週1回 / 60分×4",
+      price: "30,800",
       unit: "/ 月",
-      per: "1回あたり 8,800円",
+      per: "1回あたり 7,700円",
       recommended: false,
       points: [
-        "1回50分のパーソナルトレーニング",
+        "60分のパーソナルトレーニング×4回",
         "コンディショニング・ストレッチ",
         "毎回のカウンセリング",
       ],
     },
     {
-      name: "Standard",
-      jp: "週に一度、自分と向き合う時間",
-      times: "月4回",
-      price: "33,000",
+      name: "ベーシック",
+      jp: "週2回、着実に身体を変える",
+      times: "週2回 / 60分×8",
+      price: "59,400",
       unit: "/ 月",
-      per: "1回あたり 8,250円",
+      per: "1回あたり 7,425円",
       recommended: true,
       points: [
-        "1回50分のパーソナルトレーニング",
+        "60分のパーソナルトレーニング×8回",
         "コンディショニング・ストレッチ",
-        "食生活・運動習慣のアドバイス",
+        "運動習慣のアドバイス",
       ],
     },
     {
-      name: "Personal",
-      jp: "もう一歩、理想の自分へ",
-      times: "月8回",
-      price: "61,600",
+      name: "アクティブ",
+      jp: "週3回、理想の身体へ積極的に",
+      times: "週3回 / 60分×12",
+      price: "85,800",
       unit: "/ 月",
-      per: "1回あたり 7,700円",
+      per: "1回あたり 7,150円",
       recommended: false,
       points: [
-        "1回50分のパーソナルトレーニング",
+        "60分のパーソナルトレーニング×12回",
         "目的に合わせたメニュー設計",
-        "食生活・運動習慣のアドバイス",
+        "運動習慣のアドバイス",
       ],
     },
   ];
@@ -352,7 +176,7 @@ export default function Home() {
             </a>
           ))}
         </nav>
-        <button className="pill-button header-cta" onClick={() => book()}>
+        <button className="pill-button header-cta" onClick={openLine}>
           体験レッスンを予約
           <ArrowUpRight size={16} />
         </button>
@@ -374,7 +198,7 @@ export default function Home() {
                 </a>
               ))}
             </nav>
-            <button className="pill-button" onClick={() => book()}>
+            <button className="pill-button" onClick={openLine}>
               体験レッスンを予約
               <ArrowRight size={17} />
             </button>
@@ -398,7 +222,7 @@ export default function Home() {
               <br className="desktop-break" />
               あなたのペースに寄り添う、パーソナルトレーニング。
             </p>
-            <button className="pill-button hero-cta" onClick={() => book()}>
+            <button className="pill-button hero-cta" onClick={openLine}>
               <span>はじめての体験レッスン</span>
               <ArrowRight size={19} />
             </button>
@@ -420,15 +244,6 @@ export default function Home() {
               <span className="image-count-line" />
               <span>トレーニングルーム</span>
             </div>
-          </div>
-          <div className="hero-seal">
-            <Sprout size={25} strokeWidth={1.1} />
-            <span>
-              自分らしく、
-              <br />
-              健やかに。
-            </span>
-            <small>JUST BE YOURSELF</small>
           </div>
         </section>
         <div className="promise-strip">
@@ -460,7 +275,7 @@ export default function Home() {
           <span className="news-category">OPENING</span>
           <button onClick={() => setNotice("news")}>
             <span>
-              2026年12月、パーソナルジム101がオープンします。
+              2026年12月1日、パーソナルジム101がオープンします。
             </span>
             <ArrowUpRight size={18} />
           </button>
@@ -472,15 +287,16 @@ export default function Home() {
           <div className="concept-images">
             <div className="concept-main-photo">
               <img
-                src={images.training}
-                alt="トレーナーと笑顔でダンベルトレーニングをする女性のイメージ"
+                src={images.stretch}
+                alt="ストレッチポールやフォームローラーを備えたケアスペース"
+                className="stretch-poles-image"
                 loading="lazy"
               />
             </div>
             <div className="concept-small-photo">
               <img
-                src={images.still}
-                alt="自然光に包まれたタオルとオリーブの枝"
+                src={images.bench}
+                alt="トレーニング用の調整式ベンチとボール"
                 loading="lazy"
               />
             </div>
@@ -536,8 +352,8 @@ export default function Home() {
               {[
                 {
                   n: "01",
-                  image: images.training,
-                  alt: "マンツーマンでのトレーニング風景",
+                  image: images.ordermade,
+                  alt: "トレーニングに使うベルトやロープ、ゴムバンドなどの器具",
                   label: "JUST FOR YOU",
                   title: (
                     <>
@@ -550,8 +366,8 @@ export default function Home() {
                 },
                 {
                   n: "02",
-                  image: images.studio,
-                  alt: "木の温もりを感じるスタジオ",
+                  image: images.studioRoom,
+                  alt: "ストレッチポールやマットを備えたジムのケアスペース",
                   label: "FEEL AT HOME",
                   title: (
                     <>
@@ -564,8 +380,8 @@ export default function Home() {
                 },
                 {
                   n: "03",
-                  image: images.still,
-                  alt: "タオルとお水を揃えた心地よい空間",
+                  image: images.care,
+                  alt: "ケアやリラクゼーションに使う施術ベッド",
                   label: "TRAIN & CARE",
                   title: (
                     <>
@@ -658,7 +474,7 @@ export default function Home() {
             <p>
               トレーニングも、ストレッチも。
               <br />
-              その日のあなたに合わせた50分を。
+              その日のあなたに合わせた60分を。
             </p>
           </div>
           <div className="plan-grid" id="price-panel">
@@ -691,7 +507,7 @@ export default function Home() {
                 </ul>
                 <button
                   className={`plan-button ${item.recommended ? "filled" : ""}`}
-                  onClick={() => book(`${item.name}（${item.times}）`)}
+                  onClick={openLine}
                 >
                   このプランで相談する
                   <ArrowRight size={16} />
@@ -700,8 +516,7 @@ export default function Home() {
             ))}
           </div>
           <p className="price-footnote">
-            ※
-            料金はすべて税込・デザイン確認用の参考価格です。入会金・プラン内容は、正式なご案内時に確定します。
+            ※ 料金はすべて税込です。
           </p>
           <div className="trial-banner">
             <div className="trial-icon">
@@ -721,7 +536,7 @@ export default function Home() {
             <button
               className="round-arrow"
               aria-label="体験レッスンの案内を開く"
-              onClick={() => book()}
+              onClick={openLine}
             >
               <ArrowUpRight size={24} />
             </button>
@@ -797,8 +612,8 @@ export default function Home() {
         <section id="access" className="access-section page-width">
           <div className="access-photo">
             <img
-              src={images.studio}
-              alt="自然に囲まれたスタジオの内観イメージ"
+              src={images.hero}
+              alt="パーソナルジム101のトレーニングルームと本格的な器具"
               loading="lazy"
             />
             <span>YOUR LITTLE SANCTUARY.</span>
@@ -815,7 +630,7 @@ export default function Home() {
               <div>
                 <strong>パーソナルジム101</strong>
                 <p>〒297-0024 千葉県茂原市八千代1-3-11</p>
-                <p>2026年12月オープン予定。</p>
+                <p>2026年12月1日オープン</p>
               </div>
             </div>
             <div className="studio-info">
@@ -825,9 +640,27 @@ export default function Home() {
                 <p>不定休・完全予約制</p>
               </div>
             </div>
+            <div className="studio-info">
+              <Phone size={19} strokeWidth={1.4} />
+              <div>
+                <strong>
+                  <a href="tel:070-3523-0189">070-3523-0189</a>
+                </strong>
+                <p>お電話でのお問い合わせ・ご予約</p>
+              </div>
+            </div>
             <span className="access-note">
               ※ 写真はスタジオのコンセプトイメージです。
             </span>
+            <a
+              className="map-link"
+              href="https://maps.app.goo.gl/mqdpUgkVw6eKmwjS7"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Googleマップで見る
+              <ArrowUpRight size={15} />
+            </a>
           </div>
         </section>
         <section className="closing-cta">
@@ -849,7 +682,7 @@ export default function Home() {
             <div className="closing-action">
               <button
                 className="pill-button light-button"
-                onClick={() => book()}
+                onClick={openLine}
               >
                 はじめての体験レッスン
                 <ArrowUpRight size={20} />
@@ -880,14 +713,20 @@ export default function Home() {
         </div>
         <p className="site-demo-disclosure">
           DESIGN PREVIEW —
-          2026年12月オープン予定。サービス・料金は参考内容で、写真はAI生成イメージです。予約の送信機能は未接続です。
+          2026年12月1日オープン。ご予約・体験のお問い合わせはLINEから承ります。
         </p>
       </footer>
-      <BookingDialog
-        open={bookingOpen}
-        onOpenChange={setBookingOpen}
-        initialPlan={plan}
-      />
+      <a
+        className="floating-line-cta"
+        href={lineUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="LINEでお気軽にお問い合わせ"
+      >
+        <span>お気軽にお問い合わせ</span>
+        <span className="floating-line-note">LINE</span>
+        <ArrowUpRight size={17} />
+      </a>
       <Dialog
         open={notice !== null}
         onOpenChange={open => {

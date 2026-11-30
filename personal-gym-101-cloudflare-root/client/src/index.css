@@ -509,6 +509,10 @@
   object-fit: cover;
   object-position: 41% center;
 }
+.concept-main-photo img.stretch-poles-image {
+  object-position: center 42%;
+  transform: translateX(-8%) scale(1.06);
+}
 .concept-small-photo {
   position: absolute;
   width: 48%;
@@ -1007,6 +1011,19 @@ section h2 {
   font-size: 8px;
   color: #94998a;
 }
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 17px;
+  color: #d8f35f;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+.map-link:hover {
+  opacity: 0.78;
+}
 .closing-cta {
   background: #657350;
   color: #fff;
@@ -1135,6 +1152,44 @@ section h2 {
 }
 .skip-link:focus {
   top: 12px;
+}
+.floating-line-cta {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 0 18px 0 21px;
+  border-radius: 999px;
+  background: #c4c9c7;
+  color: #1c2020;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transform: translateX(-50%);
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+}
+.floating-line-cta:hover {
+  color: #1c2020;
+  background: #b4bbb8;
+  box-shadow: 0 15px 34px rgba(0, 0, 0, 0.38);
+  transform: translateX(-50%) translateY(-2px);
+}
+.floating-line-cta:active {
+  transform: translateX(-50%) scale(0.98);
+}
+.floating-line-note {
+  padding: 4px 7px;
+  border: 1px solid rgba(27, 33, 24, 0.34);
+  border-radius: 999px;
+  font-family: var(--english);
+  font-size: 8px;
+  letter-spacing: 0.16em;
 }
 .booking-dialog,
 .info-dialog {
@@ -2316,13 +2371,13 @@ body {
   border-radius: 2px 2px 2px 84px;
   box-shadow: 0 22px 60px #00000055;
 }
-.hero-visual > img,
-.feature-photo img,
-.concept-main-photo img,
-.concept-small-photo img,
-.access-photo img {
-  filter: grayscale(0.7) contrast(1.08) brightness(0.76);
-}
+  .hero-visual > img,
+  .feature-photo img,
+  .concept-main-photo img,
+  .concept-small-photo img,
+  .access-photo img {
+    filter: grayscale(0.7) contrast(1.08) brightness(0.76);
+  }
 .hero-visual::after {
   background: linear-gradient(transparent, #080909c7);
 }
@@ -3030,5 +3085,16 @@ body {
   }
   .trainer-card .trainer-photo-wrap {
     aspect-ratio: 1.18;
+  }
+}
+
+@media (max-width: 640px) {
+  .floating-line-cta {
+    width: calc(100% - 28px);
+    justify-content: center;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    min-height: 48px;
+    padding-inline: 15px;
+    font-size: 11px;
   }
 }
