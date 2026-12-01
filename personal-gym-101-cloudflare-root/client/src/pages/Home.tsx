@@ -13,6 +13,7 @@ import {
   CalendarDays,
   MapPin,
   Phone,
+  Baby,
 } from "lucide-react";
 import {
   Dialog,
@@ -227,6 +228,10 @@ export default function Home() {
               <ArrowRight size={19} />
             </button>
             <span className="hero-note">運動がはじめての方も、お気軽に。</span>
+            <span className="hero-kids-note">
+              <Baby size={15} strokeWidth={1.5} />
+              お子さま連れOK
+            </span>
             <a href="#concept" className="scroll-hint">
               <span>SCROLL TO DISCOVER</span>
               <span className="scroll-line" />
@@ -376,7 +381,7 @@ export default function Home() {
                       やさしい空間。
                     </>
                   ),
-                  text: "木の温もりと、窓から差し込むやわらかな光。人目を気にせず、自分のためだけの時間を過ごせます。",
+                  text: "人目を気にせず、自分のためだけの時間を過ごせます。",
                 },
                 {
                   n: "03",
@@ -638,6 +643,13 @@ export default function Home() {
               <div>
                 <strong>営業時間 8:00〜21:00</strong>
                 <p>不定休・完全予約制</p>
+              </div>
+            </div>
+            <div className="studio-info">
+              <Baby size={19} strokeWidth={1.4} />
+              <div>
+                <strong>kidsスペースあり</strong>
+                <p>お子さま連れでも安心してご利用いただけます</p>
               </div>
             </div>
             <div className="studio-info">

@@ -310,6 +310,19 @@
   letter-spacing: 0.05em;
   margin: 13px 0 0 31px;
 }
+.hero-kids-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 15px 0 0 31px;
+  padding: 7px 12px;
+  border: 1px solid #555a55;
+  border-radius: 999px;
+  color: #ffffff;
+  background: #3f4340;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
 .hero-visual {
   position: relative;
   min-height: 588px;
