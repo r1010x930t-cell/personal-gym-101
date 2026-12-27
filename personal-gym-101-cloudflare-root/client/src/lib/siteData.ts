@@ -13,6 +13,7 @@ export type Store = {
   mapUrl: string;
   detailPath?: string;
   extra?: string;
+  photo?: { src: string; alt: string; caption: string };
 };
 
 export const stores: Store[] = [
@@ -26,6 +27,11 @@ export const stores: Store[] = [
     parking: "駐車場1台",
     mapUrl: "https://maps.app.goo.gl/mqdpUgkVw6eKmwjS7",
     extra: "お子さま連れOK・kidsスペースあり",
+    photo: {
+      src: "/images/mobara-kids.webp",
+      alt: "茂原店のkidsスペース。やわらかいマットに絵本とおもちゃが置かれ、ベビーゲートで仕切られている",
+      caption: "kidsスペース",
+    },
   },
   {
     id: "honnou",

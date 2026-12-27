@@ -170,7 +170,6 @@ export default function Honnou() {
                 rel="noreferrer"
               >
                 Googleマップで見る
-                <ArrowUpRight size={15} />
               </a>
             </div>
           </div>

@@ -3481,3 +3481,27 @@ section h2 { color: #23261f; }
   .store-hero { padding-block: 24px 44px; }
   .store-section { padding-block: 40px; }
 }
+
+/* store photo (kids space) */
+.store-photo { margin: 16px 0 4px; }
+.store-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 78%;
+  border-radius: 4px;
+  display: block;
+}
+.store-photo figcaption {
+  margin-top: 8px;
+  color: #4f5347;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+/* text links without icons: keep them recognisable as links */
+.store-links .map-link,
+.store-facts .map-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

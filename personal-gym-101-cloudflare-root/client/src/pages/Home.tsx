@@ -657,9 +657,26 @@ export default function Home() {
                   <Car size={19} strokeWidth={1.4} />
                   <div>
                     <strong>{store.parking}</strong>
-                    {store.extra && <p>{store.extra}</p>}
                   </div>
                 </div>
+                {store.extra && (
+                  <div className="studio-info">
+                    <Baby size={19} strokeWidth={1.4} />
+                    <div>
+                      <strong>{store.extra}</strong>
+                    </div>
+                  </div>
+                )}
+                {store.photo && (
+                  <figure className="store-photo">
+                    <img
+                      src={store.photo.src}
+                      alt={store.photo.alt}
+                      loading="lazy"
+                    />
+                    <figcaption>{store.photo.caption}</figcaption>
+                  </figure>
+                )}
                 <div className="store-links">
                   <a
                     className="map-link"
@@ -668,12 +685,10 @@ export default function Home() {
                     rel="noreferrer"
                   >
                     Googleマップで見る
-                    <ArrowUpRight size={15} />
                   </a>
                   {store.detailPath && (
                     <Link className="map-link" href={store.detailPath}>
                       {store.name}の詳細を見る
-                      <ArrowRight size={15} />
                     </Link>
                   )}
                 </div>
