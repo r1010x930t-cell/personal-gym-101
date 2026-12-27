@@ -3366,3 +3366,118 @@ section h2 { color: #23261f; }
   .promise-strip,
   .news-strip { background: #e3e0d6; }
 }
+
+/* ===== Store blocks (top page) and 本納店 page ===== */
+.store-block {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid #cfcbbf;
+}
+.store-block:first-of-type { margin-top: 22px; }
+.store-name {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 4px;
+  color: #23261f;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.store-name small {
+  color: #5e6157;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+.store-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+}
+.store-links .map-link { margin-top: 12px; }
+
+.store-hero {
+  padding-block: 40px 70px;
+}
+.store-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 36px;
+  color: #3b5a3a;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.store-hero h1 {
+  margin: 22px 0 22px;
+  color: #23261f;
+  font-family: var(--serif);
+  font-size: clamp(30px, 4.4vw, 56px);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+.store-hero h1 > span { color: #3b5a3a; }
+.store-hero p {
+  color: #4a4d43;
+  font-size: 13px;
+  line-height: 2.2;
+  letter-spacing: 0.07em;
+}
+.store-section {
+  padding-block: 56px;
+  border-top: 1px solid #d3cfc3;
+}
+.store-section h2 {
+  margin: 22px 0 28px;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.6vw, 34px);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+.store-text {
+  max-width: 720px;
+  color: #3f4238;
+  font-size: 13px;
+  line-height: 2.3;
+  letter-spacing: 0.06em;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 880px;
+}
+.photo-slot { margin: 0; }
+.photo-slot.wide { grid-column: 1 / -1; }
+.photo-slot img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+.photo-slot.wide img { aspect-ratio: 4 / 3; }
+.photo-slot.tall img { aspect-ratio: 3 / 4; }
+.photo-slot figcaption {
+  margin-top: 10px;
+  color: #4f5347;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.store-facts { max-width: 640px; }
+.store-cta { margin-top: 40px; }
+.store-back-light {
+  display: inline-block;
+  margin-top: 16px;
+  color: #e4ede0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-decoration: underline;
+}
+@media (max-width: 640px) {
+  .photo-grid { gap: 16px; }
+  .store-hero { padding-block: 24px 44px; }
+  .store-section { padding-block: 40px; }
+}

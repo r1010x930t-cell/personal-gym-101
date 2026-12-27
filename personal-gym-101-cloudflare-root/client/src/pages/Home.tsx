@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -14,6 +15,7 @@ import {
   MapPin,
   Phone,
   Baby,
+  Car,
 } from "lucide-react";
 import {
   Dialog,
@@ -34,6 +36,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { lineUrl, phone, stores } from "@/lib/siteData";
 
 const images = {
   hero: "/images/hero-gym.webp",
@@ -48,14 +51,13 @@ const images = {
   trainer: "/images/trainer.webp",
   trainer02: "/images/trainer-02.webp",
 };
-const lineUrl = "https://lin.ee/OOVnH2b";
 const nav = [
   ["コンセプト", "concept"],
   ["選ばれる理由", "features"],
   ["トレーナー", "trainer"],
   ["プログラム・料金", "plans"],
   ["よくあるご質問", "faq"],
-  ["アクセス", "access"],
+  ["店舗・アクセス", "access"],
 ];
 const faqs = [
   [
@@ -85,13 +87,13 @@ function Logo({ footer = false }: { footer?: boolean }) {
     <a
       href="#top"
       className={`brand ${footer ? "brand-footer" : ""}`}
-      aria-label="パーソナルジム101 ホーム"
+      aria-label="パーソナルジムON ホーム"
     >
       <span className="brand-main">
         <Sprout strokeWidth={1.3} aria-hidden="true" />
         <span className="brand-name">
           <span className="brand-prefix">パーソナルジム</span>
-          <span>101</span>
+          <span>ON</span>
         </span>
       </span>
       <span className="brand-sub">PERSONAL TRAINING STUDIO</span>
@@ -176,6 +178,7 @@ export default function Home() {
               {label}
             </a>
           ))}
+          <Link href="/honnou">本納店</Link>
         </nav>
         <button className="pill-button header-cta" onClick={openLine}>
           体験レッスンを予約
@@ -189,7 +192,7 @@ export default function Home() {
           </SheetTrigger>
           <SheetContent className="mobile-sheet">
             <SheetTitle>
-              <span className="menu-title">パーソナルジム101</span>
+              <span className="menu-title">パーソナルジムON</span>
             </SheetTitle>
             <nav aria-label="モバイルナビゲーション">
               {nav.map(([label, id]) => (
@@ -198,6 +201,10 @@ export default function Home() {
                   <ArrowUpRight size={17} />
                 </a>
               ))}
+              <Link href="/honnou" onClick={() => setMenuOpen(false)}>
+                本納店
+                <ArrowUpRight size={17} />
+              </Link>
             </nav>
             <button className="pill-button" onClick={openLine}>
               体験レッスンを予約
@@ -241,7 +248,7 @@ export default function Home() {
           <div className="hero-visual">
             <img
               src={images.hero}
-              alt="パーソナルジム101のトレーニングルームと本格的な器具"
+              alt="パーソナルジムONのトレーニングルームと本格的な器具"
               fetchPriority="high"
             />
             <div className="image-count">
@@ -280,7 +287,7 @@ export default function Home() {
           <span className="news-category">OPENING</span>
           <button onClick={() => setNotice("news")}>
             <span>
-              2026年12月1日、パーソナルジム101がオープンします。
+              2026年12月1日、茂原店(八千代)がオープンしました。
             </span>
             <ArrowUpRight size={18} />
           </button>
@@ -344,7 +351,7 @@ export default function Home() {
           <div className="page-width">
             <div className="section-heading">
               <div>
-                <SectionLabel number="02">WHY 101</SectionLabel>
+                <SectionLabel number="02">WHY ON</SectionLabel>
                 <h2>続けたくなる、3つの理由。</h2>
               </div>
               <p>
@@ -418,7 +425,7 @@ export default function Home() {
               からだと向き合う時間を、あなたのそばで。
             </h2>
             <p>
-              パーソナルジム101では、一人ひとりの目標や暮らしに合わせて、
+              パーソナルジムONでは、一人ひとりの目標や暮らしに合わせて、
               <br className="desktop-break" />
               無理なく続けられるトレーニングをご提案します。
             </p>
@@ -428,7 +435,7 @@ export default function Home() {
               <div className="trainer-photo-wrap">
                 <img
                   src={images.trainer}
-                  alt="パーソナルジム101のトレーナー"
+                  alt="パーソナルジムONのトレーナー"
                   loading="lazy"
                 />
                 <span className="trainer-photo-label">TRAINER / 01</span>
@@ -448,7 +455,7 @@ export default function Home() {
               <div className="trainer-photo-wrap">
                 <img
                   src={images.trainer02}
-                  alt="パーソナルジム101のトレーナー"
+                  alt="パーソナルジムONのトレーナー"
                   loading="lazy"
                 />
                 <span className="trainer-photo-label">TRAINER / 02</span>
@@ -531,11 +538,12 @@ export default function Home() {
               <span className="trial-label">FIRST TRIAL</span>
               <h3>まずは、心地よさを体験してみませんか。</h3>
               <p>カウンセリング ＋ トレーニング体験　約60分</p>
+              <p>入会金(通常20,000円・税込)は、当日ご入会で無料です。</p>
             </div>
             <div className="trial-price">
               <span>初回体験</span>
               <strong>
-                ¥3,300<small>（税込・参考）</small>
+                ¥3,000<small>（税込）</small>
               </strong>
             </div>
             <button
@@ -618,45 +626,71 @@ export default function Home() {
           <div className="access-photo">
             <img
               src={images.hero}
-              alt="パーソナルジム101のトレーニングルームと本格的な器具"
+              alt="パーソナルジムONのトレーニングルームと本格的な器具"
               loading="lazy"
             />
             <span>YOUR LITTLE SANCTUARY.</span>
           </div>
           <div className="access-copy">
-            <SectionLabel number="07">OUR STUDIO</SectionLabel>
+            <SectionLabel number="07">OUR STUDIOS</SectionLabel>
             <h2>
               日常のそばに、
               <br />
               自分に戻れる場所を。
             </h2>
-            <div className="studio-info">
-              <MapPin size={19} strokeWidth={1.4} />
-              <div>
-                <strong>パーソナルジム101</strong>
-                <p>〒297-0024 千葉県茂原市八千代1-3-11</p>
-                <p>2026年12月1日オープン</p>
+            {stores.map(store => (
+              <div className="store-block" key={store.id}>
+                <h3 className="store-name">
+                  {store.name}
+                  <small>{store.area}</small>
+                </h3>
+                <div className="studio-info">
+                  <MapPin size={19} strokeWidth={1.4} />
+                  <div>
+                    <strong>
+                      {store.zip} {store.address}
+                    </strong>
+                    <p>{store.access}</p>
+                  </div>
+                </div>
+                <div className="studio-info">
+                  <Car size={19} strokeWidth={1.4} />
+                  <div>
+                    <strong>{store.parking}</strong>
+                    {store.extra && <p>{store.extra}</p>}
+                  </div>
+                </div>
+                <div className="store-links">
+                  <a
+                    className="map-link"
+                    href={store.mapUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Googleマップで見る
+                    <ArrowUpRight size={15} />
+                  </a>
+                  {store.detailPath && (
+                    <Link className="map-link" href={store.detailPath}>
+                      {store.name}の詳細を見る
+                      <ArrowRight size={15} />
+                    </Link>
+                  )}
+                </div>
               </div>
-            </div>
+            ))}
             <div className="studio-info">
               <Clock3 size={19} strokeWidth={1.4} />
               <div>
-                <strong>営業時間 8:00〜21:00</strong>
+                <strong>営業時間 8:00〜21:00(2店舗共通)</strong>
                 <p>不定休・完全予約制</p>
-              </div>
-            </div>
-            <div className="studio-info">
-              <Baby size={19} strokeWidth={1.4} />
-              <div>
-                <strong>kidsスペースあり</strong>
-                <p>お子さま連れでも安心してご利用いただけます</p>
               </div>
             </div>
             <div className="studio-info">
               <Phone size={19} strokeWidth={1.4} />
               <div>
                 <strong>
-                  <a href="tel:070-3523-0189">070-3523-0189</a>
+                  <a href={`tel:${phone}`}>{phone}</a>
                 </strong>
                 <p>お電話でのお問い合わせ・ご予約</p>
               </div>
@@ -664,15 +698,6 @@ export default function Home() {
             <span className="access-note">
               ※ 写真はスタジオのコンセプトイメージです。
             </span>
-            <a
-              className="map-link"
-              href="https://maps.app.goo.gl/mqdpUgkVw6eKmwjS7"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Googleマップで見る
-              <ArrowUpRight size={15} />
-            </a>
           </div>
         </section>
         <section className="closing-cta">
@@ -717,15 +742,14 @@ export default function Home() {
           </a>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} パーソナルジム101</span>
+          <span>© {new Date().getFullYear()} パーソナルジムON</span>
           <button onClick={() => setNotice("privacy")}>
             プライバシーについて
             <ArrowUpRight size={12} />
           </button>
         </div>
         <p className="site-demo-disclosure">
-          DESIGN PREVIEW —
-          2026年12月1日オープン。ご予約・体験のお問い合わせはLINEから承ります。
+          ご予約・体験のお問い合わせは、LINEまたはお電話から承ります。
         </p>
       </footer>
       <a
@@ -748,39 +772,36 @@ export default function Home() {
         <DialogContent className="info-dialog">
           <DialogHeader>
             <span className="modal-eyebrow">
-              {notice === "news" ? "NEWS · 2026.12 OPEN" : "PRIVACY"}
+              {notice === "news" ? "NEWS · 2026.12" : "PRIVACY"}
             </span>
             <DialogTitle className="modal-title">
               {notice === "news"
-                ? "2026年12月、オープンします。"
+                ? "茂原店(八千代)がオープンしました。"
                 : "プライバシーについて"}
             </DialogTitle>
             <DialogDescription>
               {notice === "news"
                 ? "あなたの日常に、新しい心地よさを。"
-                : "このデモサイトでの情報の取り扱い"}
+                : "このサイトでの情報の取り扱い"}
             </DialogDescription>
           </DialogHeader>
           <div className="info-body">
             {notice === "news" ? (
               <>
                 <p>
-                  パーソナルジム101は、2026年12月にオープンします。自分のからだと向き合い、心地よく続けられる時間をご用意します。
+                  2026年12月1日、パーソナルジムON 茂原店(八千代)がオープンしました。自分のからだと向き合い、心地よく続けられる時間をご用意しています。
                 </p>
                 <p>
-                  店舗情報、正式なプラン、予約受付の開始については、オープンに向けて順次ご案内します。
+                  パーソナルジムONは、茂原店と本納店の2店舗です。ご予約・体験のお問い合わせは、LINEまたはお電話から承ります。
                 </p>
               </>
             ) : (
               <>
                 <p>
-                  体験レッスンのデモフォームに入力した内容は、この画面内の確認表示のみに使用されます。入力内容を店舗へ送信したり、データベースやブラウザの保存領域に保管したりする機能はありません。フォームを閉じると入力内容は消去されます。
+                  このサイトでは、お名前・電話番号・メールアドレスなどの個人情報を受け付けたり、保存したりしません。入力フォームもありません。
                 </p>
                 <p>
-                  実際の予約受付は行っていません。デモではサンプルの氏名・メールアドレスをご使用ください。
-                </p>
-                <p>
-                  このページは完成した事業者向けプライバシーポリシーではありません。正式公開時には、運営者情報、問い合わせ先、利用するアクセス解析や外部サービスを含めた方針を掲載してください。
+                  ご予約・お問い合わせは、LINEまたはお電話で承ります。LINEやGoogleマップへ移動したあとの情報の取り扱いは、各サービスの方針に従います。
                 </p>
               </>
             )}
