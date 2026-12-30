@@ -3505,3 +3505,25 @@ section h2 { color: #23261f; }
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* access section: photo on top, store info below (single column at all widths) */
+.access-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 44px;
+}
+.access-photo {
+  width: 100%;
+  height: clamp(240px, 30vw, 400px);
+}
+.access-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.access-copy {
+  width: 100%;
+  max-width: 760px;
+}
+.store-photo { max-width: 520px; }
