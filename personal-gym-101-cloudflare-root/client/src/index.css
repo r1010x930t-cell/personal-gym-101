@@ -3527,3 +3527,34 @@ section h2 { color: #23261f; }
   max-width: 760px;
 }
 .store-photo { max-width: 520px; }
+
+/* store-page photo: show the whole picture, same width as the kids photo */
+.access-photo {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+}
+.access-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+/* full-bleed bands: background colour reaches both screen edges */
+.site-header {
+  border-bottom: none;
+  box-shadow: 0 0 0 100vmax #ece9e1;
+  clip-path: inset(0 -100vmax);
+}
+.news-strip,
+.site-footer {
+  border-top: none;
+  border-bottom: none;
+  box-shadow: 0 0 0 100vmax #e3e0d6;
+  clip-path: inset(0 -100vmax);
+}
+
+/* remove the soft glow behind the hero text: it was cut off at the content edge */
+.hero::before { display: none; }
+.hero { overflow: visible; }
