@@ -411,8 +411,8 @@ export default function Home() {
                 <article className="feature" key={item.n}>
                   <div className="feature-photo">
                     <img src={item.image} alt={item.alt} loading="lazy" />
-                    <span className="feature-number">{item.n}</span>
                   </div>
+                  <span className="feature-number">{item.n}</span>
                   <span className="feature-label">{item.label}</span>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
@@ -425,7 +425,7 @@ export default function Home() {
           <div className="trainer-heading">
             <SectionLabel number="03">MEET YOUR TRAINER</SectionLabel>
             <h2>
-              からだと向き合う時間を、あなたのそばで。
+              からだと向き合う時間を、<br />あなたのそばで。
             </h2>
             <p>
               パーソナルジムONでは、一人ひとりの目標や暮らしに合わせて、
@@ -541,7 +541,7 @@ export default function Home() {
               <span className="trial-label">FIRST TRIAL</span>
               <h3>まずは、心地よさを体験してみませんか。</h3>
               <p>カウンセリング ＋ トレーニング体験　約60分</p>
-              <p>入会金(通常20,000円・税込)は、当日ご入会で無料です。</p>
+              <p>当日ご入会いただくと、体験料3,000円(税込)は無料になります。</p>
             </div>
             <div className="trial-price">
               <span>初回体験</span>
