@@ -3558,3 +3558,37 @@ section h2 { color: #23261f; }
 /* remove the soft glow behind the hero text: it was cut off at the content edge */
 .hero::before { display: none; }
 .hero { overflow: visible; }
+
+/* news strip: same colour as the page, no lines; "more" link centred */
+.promise-strip { border-top: none; }
+.news-strip {
+  background: #ece9e1;
+  border: none;
+  box-shadow: 0 0 0 100vmax #ece9e1;
+}
+.news-strip button {
+  align-items: center;
+}
+.news-strip .news-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  line-height: 1;
+  color: #3b5a3a;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.news-strip .news-more svg { display: block; }
+@media (max-width: 640px) {
+  .news-strip { background: #ece9e1; }
+  .news-strip button { justify-content: space-between; gap: 12px; }
+  .news-strip button > span:first-child { max-width: none; flex: 1; }
+}
+
+/* remove the thin lines above/below the features and first-visit bands */
+.features-section::before,
+.flow-section::before { display: none; }
+.features-section,
+.flow-section { border: none; }

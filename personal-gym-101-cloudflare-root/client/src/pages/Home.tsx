@@ -289,7 +289,10 @@ export default function Home() {
             <span>
               2026年12月1日、茂原店(八千代)がオープンしました。
             </span>
-            <ArrowUpRight size={18} />
+            <span className="news-more">
+              詳しく見る
+              <ArrowUpRight size={14} />
+            </span>
           </button>
         </div>
         <section
