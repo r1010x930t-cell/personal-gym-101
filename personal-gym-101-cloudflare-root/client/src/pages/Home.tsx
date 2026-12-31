@@ -234,7 +234,11 @@ export default function Home() {
               <span>はじめての体験レッスン</span>
               <ArrowRight size={19} />
             </button>
-            <span className="hero-note">運動がはじめての方も、お気軽に。</span>
+            <span className="hero-note">
+              運動がはじめての方も、お気軽に。
+              <br />
+              40〜60代の運動初心者さんが多く在籍しています。
+            </span>
             <span className="hero-kids-note">
               <Baby size={15} strokeWidth={1.5} />
               お子さま連れOK
