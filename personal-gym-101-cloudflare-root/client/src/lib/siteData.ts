@@ -40,7 +40,7 @@ export const stores: Store[] = [
     zip: "〒299-4113",
     address: "千葉県茂原市法目701-1",
     access: "本納駅より徒歩10分",
-    parking: "敷地内に専用駐車場あり",
+    parking: "ジム向かいの駐車場内「12番」にお停めください",
     mapUrl: "https://maps.app.goo.gl/ZEJiw1yQ3dGCnVUA9",
     detailPath: "/honnou",
     extra: "お子さま連れOK",

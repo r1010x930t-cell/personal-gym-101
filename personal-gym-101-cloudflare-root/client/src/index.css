@@ -3611,3 +3611,8 @@ section h2 { color: #23261f; }
 @media (max-width: 640px) {
   .hero-visual { clip-path: inset(0 round 6px 6px 6px 73px); }
 }
+
+/* parking photo (honnou) */
+.parking-photo { margin: 8px 0 0; max-width: 420px; }
+.parking-photo img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.parking-photo figcaption { margin-top: 8px; font-size: 0.85rem; color: #5e6157; }
