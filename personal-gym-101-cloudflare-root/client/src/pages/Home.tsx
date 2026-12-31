@@ -39,7 +39,7 @@ import {
 import { lineUrl, phone, stores } from "@/lib/siteData";
 
 const images = {
-  hero: "/images/hero-gym.webp",
+  hero: "/images/hero-mascot.webp",
   studio: "/images/studio-hero.webp",
   studioRoom: "/images/studio-room.webp",
   training: "/images/training.webp",
@@ -252,14 +252,9 @@ export default function Home() {
           <div className="hero-visual">
             <img
               src={images.hero}
-              alt="パーソナルジムONのトレーニングルームと本格的な器具"
+              alt="ストレッチをするごまつきベーグルのキャラクター"
               fetchPriority="high"
             />
-            <div className="image-count">
-              <span>01</span>
-              <span className="image-count-line" />
-              <span>トレーニングルーム</span>
-            </div>
           </div>
         </section>
         <div className="promise-strip">
@@ -545,7 +540,7 @@ export default function Home() {
               <span className="trial-label">FIRST TRIAL</span>
               <h3>まずは、心地よさを体験してみませんか。</h3>
               <p>カウンセリング ＋ トレーニング体験　約60分</p>
-              <p>当日ご入会いただくと、体験料3,000円(税込)は無料になります。</p>
+              <p className="trial-offer">毎月先着2名さま限定｜体験当日のご入会で入会金20,000円・体験料3,000円が無料</p>
             </div>
             <div className="trial-price">
               <span>初回体験</span>
@@ -630,14 +625,6 @@ export default function Home() {
           </Accordion>
         </section>
         <section id="access" className="access-section page-width">
-          <div className="access-photo">
-            <img
-              src={images.hero}
-              alt="パーソナルジムONのトレーニングルームと本格的な器具"
-              loading="lazy"
-            />
-            <span>YOUR LITTLE SANCTUARY.</span>
-          </div>
           <div className="access-copy">
             <SectionLabel number="07">OUR STUDIOS</SectionLabel>
             <h2>
