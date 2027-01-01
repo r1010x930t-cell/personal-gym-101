@@ -10,6 +10,7 @@ export type Store = {
   address: string;
   access: string;
   parking: string;
+  parkingNote?: string;
   mapUrl: string;
   lineUrl: string;
   detailPath?: string;
@@ -48,7 +49,8 @@ export const stores: Store[] = [
     zip: "〒299-4113",
     address: "千葉県茂原市法目701-1",
     access: "本納駅より徒歩10分",
-    parking: "敷地内に専用駐車場あり",
+    parking: "敷地内に、広々とした専用駐車場を完備しています。",
+    parkingNote: "お車でお気軽にお越しいただけます。お好きなところにお停めください。",
     mapUrl: "https://maps.app.goo.gl/ZEJiw1yQ3dGCnVUA9",
     lineUrl,
     detailPath: "/honnou",

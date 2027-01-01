@@ -222,9 +222,9 @@ export default function Home() {
               わたしに、やさしいパーソナルジム。
             </div>
             <h1 id="hero-title">
-              こころと、からだに、
+              こころとからだに
               <br />
-              <span>心地よい変化。</span>
+              <span>心地よい変化</span>
             </h1>
             <p className="hero-description">
               誰かと比べるのではなく、昨日の自分より少し心地よく。
@@ -665,6 +665,7 @@ export default function Home() {
                   <Car size={19} strokeWidth={1.4} />
                   <div>
                     <strong>{store.parking}</strong>
+                    {store.parkingNote && <p>{store.parkingNote}</p>}
                   </div>
                 </div>
                 {store.extra && (

@@ -145,6 +145,7 @@ export default function Honnou() {
               <Car size={19} strokeWidth={1.4} />
               <div>
                 <strong>{store.parking}</strong>
+                {store.parkingNote && <p>{store.parkingNote}</p>}
               </div>
             </div>
             <div className="studio-info">
