@@ -743,9 +743,6 @@ export default function Home() {
                 </div>
               </div>
             ))}
-            <span className="access-note">
-              ※ 写真はスタジオのコンセプトイメージです。
-            </span>
           </div>
         </section>
         <section className="closing-cta">

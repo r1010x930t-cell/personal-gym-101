@@ -3638,3 +3638,10 @@ section h2 { color: #23261f; }
 .entry-fee-note { font-size: 0.85rem; color: #5e6157; }
 .entry-fee-campaign { flex: 1 1 280px; margin: 0; padding: 12px 16px; background: #dfe6d6; border: 1px solid #3b5a3a; border-radius: 6px; color: #2f4a2f; line-height: 1.7; font-size: 0.95rem; }
 .entry-fee-campaign b { display: block; font-weight: 700; }
+
+/* FAQ: no underline on hover */
+.faq-question, .faq-question:hover, .faq-question:focus-visible,
+.faq-question:hover *, .faq-question *, [data-slot="accordion-trigger"]:hover { text-decoration: none !important; }
+
+/* mascot a little to the left on desktop */
+@media (min-width: 901px) { .hero-visual > img { transform: translateX(-70px); } }
