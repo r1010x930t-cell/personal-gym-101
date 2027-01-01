@@ -7,6 +7,7 @@ import {
   Car,
   Clock3,
   MapPin,
+  MessageCircle,
   Phone,
   Sprout,
 } from "lucide-react";
@@ -160,6 +161,17 @@ export default function Honnou() {
                   <a href={`tel:${phone}`}>{phone}</a>
                 </strong>
                 <p>お電話でのお問い合わせ・ご予約</p>
+              </div>
+            </div>
+            <div className="studio-info">
+              <MessageCircle size={19} strokeWidth={1.4} />
+              <div>
+                <strong>
+                  <a href={store.lineUrl} target="_blank" rel="noreferrer">
+                    LINEで予約・お問い合わせ
+                  </a>
+                </strong>
+                <p>{store.name}のご予約もこちらから</p>
               </div>
             </div>
             <div className="store-links">

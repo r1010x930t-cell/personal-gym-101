@@ -11,6 +11,7 @@ import {
   Sun,
   Menu,
   Clock3,
+  MessageCircle,
   CalendarDays,
   MapPin,
   Phone,
@@ -674,6 +675,37 @@ export default function Home() {
                     </div>
                   </div>
                 )}
+                <div className="studio-info">
+                  <Clock3 size={19} strokeWidth={1.4} />
+                  <div>
+                    <strong>営業時間 8:00〜21:00</strong>
+                    <p>不定休・完全予約制</p>
+                  </div>
+                </div>
+                <div className="studio-info">
+                  <Phone size={19} strokeWidth={1.4} />
+                  <div>
+                    <strong>
+                      <a href={`tel:${phone}`}>{phone}</a>
+                    </strong>
+                    <p>お電話でのお問い合わせ・ご予約</p>
+                  </div>
+                </div>
+                <div className="studio-info">
+                  <MessageCircle size={19} strokeWidth={1.4} />
+                  <div>
+                    <strong>
+                      <a
+                        href={store.lineUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        LINEで予約・お問い合わせ
+                      </a>
+                    </strong>
+                    <p>{store.name}のご予約もこちらから</p>
+                  </div>
+                </div>
                 {store.photo && (
                   <figure className="store-photo">
                     <img
@@ -711,22 +743,6 @@ export default function Home() {
                 </div>
               </div>
             ))}
-            <div className="studio-info">
-              <Clock3 size={19} strokeWidth={1.4} />
-              <div>
-                <strong>営業時間 8:00〜21:00(2店舗共通)</strong>
-                <p>不定休・完全予約制</p>
-              </div>
-            </div>
-            <div className="studio-info">
-              <Phone size={19} strokeWidth={1.4} />
-              <div>
-                <strong>
-                  <a href={`tel:${phone}`}>{phone}</a>
-                </strong>
-                <p>お電話でのお問い合わせ・ご予約</p>
-              </div>
-            </div>
             <span className="access-note">
               ※ 写真はスタジオのコンセプトイメージです。
             </span>

@@ -11,6 +11,7 @@ export type Store = {
   access: string;
   parking: string;
   mapUrl: string;
+  lineUrl: string;
   detailPath?: string;
   extra?: string;
   photo?: { src: string; alt: string; caption: string };
@@ -27,6 +28,7 @@ export const stores: Store[] = [
     access: "茂原駅より徒歩7分",
     parking: "ジム向かいの駐車場内「12番」にお停めください",
     mapUrl: "https://maps.app.goo.gl/mqdpUgkVw6eKmwjS7",
+    lineUrl,
     extra: "お子さま連れOK・kidsスペースあり",
     photo: {
       src: "/images/mobara-kids.webp",
@@ -48,6 +50,7 @@ export const stores: Store[] = [
     access: "本納駅より徒歩10分",
     parking: "敷地内に専用駐車場あり",
     mapUrl: "https://maps.app.goo.gl/ZEJiw1yQ3dGCnVUA9",
+    lineUrl,
     detailPath: "/honnou",
     extra: "お子さま連れOK",
   },
