@@ -1,5 +1,5 @@
 // 店舗情報・連絡先をここにまとめています(Home と 本納店ページで共通)
-export const lineUrl = "https://line.me/R/ti/p/@710lercd";
+export const lineUrl = "https://lin.ee/OOVnH2b";
 export const phone = "070-3523-0189";
 
 export type Store = {
