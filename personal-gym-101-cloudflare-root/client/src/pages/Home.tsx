@@ -540,6 +540,7 @@ export default function Home() {
               <span className="trial-label">FIRST TRIAL</span>
               <h3>まずは、心地よさを体験してみませんか。</h3>
               <p>カウンセリング ＋ トレーニング体験　約60分</p>
+              <p className="trial-offer">体験当日にご入会いただくと、体験料3,000円は無料になります。</p>
             </div>
             <div className="trial-price">
               <span>初回体験</span>
@@ -565,7 +566,7 @@ export default function Home() {
             </div>
             <p className="entry-fee-campaign">
               <b>毎月先着2名さま限定</b>
-              体験当日のご入会で、入会金20,000円・体験料3,000円が無料になります。
+              入会金20,000円が無料になります。
             </p>
           </div>
         </section>
