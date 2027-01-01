@@ -162,14 +162,6 @@ export default function Honnou() {
                 <p>お電話でのお問い合わせ・ご予約</p>
               </div>
             </div>
-            <figure className="parking-photo">
-              <img
-                src="/images/honnou-parking.webp"
-                alt="ジム向かいの駐車場、パーソナルジム専用の12番の停める場所"
-                loading="lazy"
-              />
-              <figcaption>駐車場(12番)の場所</figcaption>
-            </figure>
             <div className="store-links">
               <a
                 className="map-link"

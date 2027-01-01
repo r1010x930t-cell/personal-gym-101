@@ -684,6 +684,16 @@ export default function Home() {
                     <figcaption>{store.photo.caption}</figcaption>
                   </figure>
                 )}
+                {store.parkingPhoto && (
+                  <figure className="parking-photo">
+                    <img
+                      src={store.parkingPhoto.src}
+                      alt={store.parkingPhoto.alt}
+                      loading="lazy"
+                    />
+                    <figcaption>{store.parkingPhoto.caption}</figcaption>
+                  </figure>
+                )}
                 <div className="store-links">
                   <a
                     className="map-link"
