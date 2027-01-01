@@ -3628,3 +3628,13 @@ section h2 { color: #23261f; }
 
 /* mascot sits directly on the page colour */
 .hero-visual { background: transparent; box-shadow: none; clip-path: none; border-radius: 0; overflow: visible; }
+
+/* entry fee block */
+.entry-fee { margin-top: 20px; padding: 24px 28px; background: #f6f4ee; border: 1px solid #cfcbbf; border-radius: 8px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.entry-fee-main { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.entry-fee-label { font-weight: 700; color: #23261f; letter-spacing: 0.08em; }
+.entry-fee-main strong { font-size: 2.2rem; line-height: 1; color: #23261f; font-weight: 500; }
+.entry-fee-main small { font-size: 0.8rem; margin-left: 4px; color: #5e6157; }
+.entry-fee-note { font-size: 0.85rem; color: #5e6157; }
+.entry-fee-campaign { flex: 1 1 280px; margin: 0; padding: 12px 16px; background: #dfe6d6; border: 1px solid #3b5a3a; border-radius: 6px; color: #2f4a2f; line-height: 1.7; font-size: 0.95rem; }
+.entry-fee-campaign b { display: block; font-weight: 700; }

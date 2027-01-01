@@ -540,7 +540,6 @@ export default function Home() {
               <span className="trial-label">FIRST TRIAL</span>
               <h3>まずは、心地よさを体験してみませんか。</h3>
               <p>カウンセリング ＋ トレーニング体験　約60分</p>
-              <p className="trial-offer">毎月先着2名さま限定｜体験当日のご入会で入会金20,000円・体験料3,000円が無料</p>
             </div>
             <div className="trial-price">
               <span>初回体験</span>
@@ -555,6 +554,19 @@ export default function Home() {
             >
               <ArrowUpRight size={24} />
             </button>
+          </div>
+          <div className="entry-fee">
+            <div className="entry-fee-main">
+              <span className="entry-fee-label">入会金</span>
+              <strong>
+                ¥20,000<small>（税込）</small>
+              </strong>
+              <span className="entry-fee-note">ご入会時に1回のみ</span>
+            </div>
+            <p className="entry-fee-campaign">
+              <b>毎月先着2名さま限定</b>
+              体験当日のご入会で、入会金20,000円・体験料3,000円が無料になります。
+            </p>
           </div>
         </section>
         <section className="flow-section">
